@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On the Move 1 - B2 First</title>
+  <style>
+    /* ===== Color Palette ===== */
+    :root {
+      --baltic-blue: #065e93;
+      --school-bus-yellow: #fdc20a;
+      --pure-red: #f70000;
+      --white: #ffffff;
+      --light-grey: #f0f2f5;
+      --warm-grey: #e8e0d5;
+      --cream: #fdfaf5;
+      --text-dark: #1a2a3a;
+      --text-medium: #4a5a6a;
+      --shadow: rgba(6, 94, 147, 0.15);
+      --border-radius: 12px;
+      --transition: 0.2s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--baltic-blue);
+      color: var(--text-dark);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .presentation-wrapper {
+      max-width: 1100px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 8px 30px var(--shadow);
+      padding: 30px 35px;
+      position: relative;
+    }
+
+    #slides { position: relative; min-height: 400px; }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.25s ease;
+      padding: 20px 30px;
+      background: var(--white);
+      border-radius: 16px;
+      color: var(--text-dark);
+    }
+    .slide.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Slide Number ===== */
+    .slide-number {
+      display: inline-block;
+      background: var(--baltic-blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 12px;
+      border-radius: 30px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== Typography ===== */
+    .slide h1 {
+      font-size: 2.8rem;
+      color: var(--baltic-blue);
+      margin-bottom: 8px;
+    }
+    .slide h2 {
+      font-size: 2.2rem;
+      color: var(--baltic-blue);
+      border-bottom: 3px solid var(--school-bus-yellow);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .slide h3 {
+      font-size: 1.8rem;
+      color: var(--baltic-blue);
+      border-bottom: 3px solid var(--school-bus-yellow);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .slide h4 {
+      font-size: 1.3rem;
+      color: var(--baltic-blue);
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+    .slide p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+    .slide ul, .slide ol {
+      margin-left: 20px;
+      margin-bottom: 10px;
+      line-height: 1.8;
+      color: var(--text-dark);
+    }
+    .slide li { font-size: 1.1rem; margin-bottom: 2px; }
+    .slide strong { color: var(--baltic-blue); }
+    .slide em { color: var(--pure-red); font-style: italic; }
+
+    .slide table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      background: var(--cream);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .slide table th {
+      background: var(--baltic-blue);
+      color: var(--white);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 1.05rem;
+    }
+    .slide table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--warm-grey);
+      color: var(--text-dark);
+      font-size: 1rem;
+    }
+    .slide table tr:last-child td { border-bottom: none; }
+
+    /* ===== Images ===== */
+    .slide img {
+      max-height: 220px;
+      width: auto;
+      margin: 10px auto;
+      border-radius: var(--border-radius);
+      border: 2px solid var(--school-bus-yellow);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: block;
+    }
+
+    .img-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .img-pair img {
+      max-height: 200px;
+      flex: 1 1 200px;
+    }
+
+    /* ===== Cards & Boxes ===== */
+    .text-card {
+      background: var(--cream);
+      padding: 16px 20px;
+      border-radius: var(--border-radius);
+      border-left: 4px solid var(--baltic-blue);
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+    }
+    .text-card strong { color: var(--baltic-blue); }
+
+    .tip-box {
+      background: var(--light-grey);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      color: var(--text-medium);
+      border-left: 3px solid var(--school-bus-yellow);
+    }
+    .tip-box strong { color: var(--baltic-blue); }
+
+    .speaking-box {
+      background: var(--light-grey);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .speaking-box strong { color: var(--baltic-blue); }
+
+    .teacher-notes {
+      background: var(--cream);
+      padding: 20px 24px;
+      border-radius: 16px;
+      border: 2px solid var(--school-bus-yellow);
+    }
+    .teacher-notes h3 { border-bottom: 3px solid var(--school-bus-yellow); padding-bottom: 6px; }
+    .teacher-notes p, .teacher-notes li { color: var(--text-dark); }
+
+    /* ===== Interactive Activities ===== */
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .activity-item select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 2px solid var(--warm-grey);
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--white);
+      min-width: 160px;
+    }
+    .activity-item select.correct {
+      border-color: var(--baltic-blue);
+      background: #e6f0f5;
+    }
+    .activity-item select.incorrect {
+      border-color: var(--pure-red);
+      background: #fdd0d0;
+    }
+    .activity-item span {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    .activity-item .label-text {
+      font-weight: 600;
+      color: var(--baltic-blue);
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+      margin: 8px 0;
+    }
+    @media (max-width: 700px) {
+      .grid-2col { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Drag and Drop ===== */
+    .drag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 10px 0;
+    }
+    .drag-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: var(--light-grey);
+      border-radius: var(--border-radius);
+      min-height: 60px;
+      flex: 1 1 100%;
+    }
+    .drag-item {
+      padding: 8px 16px;
+      background: var(--white);
+      border: 2px solid var(--warm-grey);
+      border-radius: 8px;
+      cursor: grab;
+      font-size: 1rem;
+      user-select: none;
+      transition: var(--transition);
+    }
+    .drag-item:hover { border-color: var(--baltic-blue); }
+    .drag-item.dragging { opacity: 0.5; }
+
+    .drop-zones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      flex: 1 1 100%;
+    }
+    .drop-zone {
+      flex: 1 1 120px;
+      min-height: 60px;
+      padding: 8px 12px;
+      border: 2px dashed var(--warm-grey);
+      border-radius: var(--border-radius);
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition);
+    }
+    .drop-zone.dragover { border-color: var(--baltic-blue); background: #e6f0f5; }
+    .drop-zone.correct { border-color: var(--baltic-blue); background: #e6f0f5; }
+    .drop-zone.incorrect { border-color: var(--pure-red); background: #fdd0d0; }
+    .drop-zone-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-medium);
+    }
+    .drop-zone .drag-item {
+      cursor: default;
+      margin: 2px 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ===== Buttons ===== */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .btn {
+      padding: 10px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-check {
+      background: var(--baltic-blue);
+      color: var(--white);
+    }
+    .btn-check:hover { background: #044d7a; }
+    .btn-reset {
+      background: var(--pure-red);
+      color: var(--white);
+    }
+    .btn-reset:hover { background: #cc0000; }
+    .btn-nav {
+      background: var(--baltic-blue);
+      color: var(--white);
+      border: none;
+      padding: 10px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 0 8px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-nav:hover { background: #044d7a; }
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-nav:disabled:hover { background: var(--baltic-blue); }
+
+    .slide-nav {
+      margin-top: 20px;
+      text-align: center;
+      padding-top: 14px;
+      border-top: 2px solid var(--warm-grey);
+    }
+
+    .feedback-text {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--text-dark);
+    }
+    .feedback-text .correct { color: var(--baltic-blue); font-weight: 600; }
+    .feedback-text .incorrect { color: var(--pure-red); }
+
+    /* ===== CC License ===== */
+    .cc-license {
+      font-size: 0.85rem;
+      color: var(--text-medium);
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 2px solid var(--warm-grey);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .cc-license a {
+      color: var(--baltic-blue);
+      text-decoration: none;
+    }
+    .cc-license a:hover { text-decoration: underline; }
+    .cc-license img {
+      max-width: 1.5em;
+      max-height: 1.5em;
+      margin-left: 0.1em;
+      margin-right: 0.1em;
+      border: none;
+      display: inline;
+      vertical-align: middle;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 700px) {
+      .presentation-wrapper { padding: 16px; }
+      .slide { padding: 14px 18px; }
+      .slide h1 { font-size: 2rem; }
+      .slide h2 { font-size: 1.6rem; }
+      .slide p, .slide li, .activity-item span { font-size: 0.95rem; }
+      .slide img { max-height: 150px; }
+      .img-pair img { max-height: 140px; flex: 1 1 140px; }
+      .activity-item { flex-direction: column; align-items: stretch; }
+      .activity-item select { min-width: auto; width: 100%; }
+      .btn-row { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+      .drop-zones { flex-direction: column; }
+      .drop-zone { flex: 1 1 auto; }
+      .cc-license { font-size: 0.7rem; }
+      .cc-license img { max-width: 1.2em; max-height: 1.2em; }
+      .slide-number { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="presentation-wrapper">
+  <div id="slides">
+
+    <!-- ===== SLIDE 1: TITLE ===== -->
+    <section class="slide active">
+      <div class="slide-number">Slide 1</div>
+      <h1>On the Move</h1>
+      <h2 style="border-bottom: none; font-size: 1.8rem; color: var(--text-medium);">Travel Experiences</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/TravelIntro.png" alt="Travel and adventure concept">
+      <p style="font-size: 1.3rem; color: var(--text-medium);">B2 First Preparation</p>
+      <div style="background: var(--cream); padding: 16px 20px; border-radius: var(--border-radius); margin: 12px 0; border-left: 4px solid var(--baltic-blue);">
+        <p style="font-size: 1.1rem;"><strong>Aims:</strong></p>
+        <ul>
+          <li>Discuss travel experiences and future plans</li>
+          <li>Discover and practise future tenses</li>
+          <li>Use contrast linkers (although, however, despite, etc.)</li>
+          <li>Expand travel vocabulary (make/do, phrasal verbs, adjectives)</li>
+          <li>Develop speaking skills for Cambridge B2 First</li>
+        </ul>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev" disabled>Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 2: SPEAKING PART 1 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 2</div>
+      <h2>Speaking Part 1: Interview</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 12px;">Answer these questions with a partner. Give full answers with reasons and examples.</p>
+      <div style="background: var(--cream); padding: 16px 20px; border-radius: var(--border-radius); border-left: 4px solid var(--school-bus-yellow);">
+        <ol style="font-size: 1.1rem; line-height: 2;">
+          <li><strong>Where do you usually spend your holiday?</strong></li>
+          <li><strong>Where are you going to spend your next holiday?</strong></li>
+          <li><strong>What types of things do you like doing on holiday?</strong></li>
+          <li><strong>Would you enjoy going on holiday on your own?</strong></li>
+          <li><strong>What is the best holiday you have ever had? And the worst?</strong></li>
+          <li><strong>Is there anywhere you would particularly like to visit? Why?</strong></li>
+        </ol>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Tip:</strong> Use a range of future forms: <em>"I'm going to..."</em> / <em>"I'll probably..."</em> / <em>"I'm planning to..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 3: HOLIDAY TYPES ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 3</div>
+      <h2>Holiday Types</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 8px;">Work in pairs. Discuss the questions below.</p>
+      <div style="background: var(--cream); padding: 16px 20px; border-radius: var(--border-radius); margin-bottom: 12px;">
+        <ul style="font-size: 1.1rem; line-height: 1.8;">
+          <li>What different types of holiday can you think of?</li>
+          <li>Which type do you prefer? Why?</li>
+          <li>What type of holiday would you avoid?</li>
+          <li>Which type of holiday do you think is the most popular?</li>
+        </ul>
+      </div>
+      <div style="background: var(--light-grey); padding: 12px 16px; border-radius: 8px;">
+        <p style="font-size: 1rem;"><strong>Vocabulary ideas:</strong> beach, city break, adventure, cultural, cruise, eco-tourism, package, self-catering, backpacking, luxury</p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 4: PHOTO COMPARISON 1 ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 4</div>
+      <h2>Photo Comparison 1</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Travel1.png" alt="Holiday photo 1">
+      <div style="background: var(--light-grey); padding: 12px 16px; border-radius: 8px; margin: 8px 0;">
+        <p style="font-size: 1.1rem;"><strong>Task:</strong> In pairs, discuss what you can see in the photo.</p>
+        <ul style="font-size: 1rem; line-height: 1.8;">
+          <li>Where do you think this is?</li>
+          <li>What are the people doing?</li>
+          <li>What kind of holiday do you think they are on?</li>
+          <li>Would you enjoy this type of holiday?</li>
+        </ul>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 5: TRAVEL ADJECTIVES ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 5</div>
+      <h2>Travel Adjectives</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/travel3.png" alt="Holiday photo 2">
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Match each adjective to its meaning. Then discuss which adjectives describe the photo above.</p>
+      <div id="adjectiveActivity"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkAdjectives">Check Answers</button>
+        <button class="btn btn-reset" id="resetAdjectives">Reset</button>
+      </div>
+      <div class="feedback-text" id="adjectiveFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 6: SPEAKING - ADJECTIVES ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 6</div>
+      <h2>Speaking: Describing Holidays</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Travel4.png" alt="Holiday photo 3">
+      <div style="background: var(--light-grey); padding: 12px 16px; border-radius: 8px; margin: 8px 0;">
+        <p style="font-size: 1.1rem;"><strong>Task:</strong> In pairs, use the adjectives from the previous slide to describe:</p>
+        <ul style="font-size: 1rem; line-height: 1.8;">
+          <li>A holiday you have had</li>
+          <li>The photo above</li>
+          <li>Your ideal holiday</li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Useful phrases:</strong> <em>"It was absolutely breathtaking."</em> / <em>"The most memorable part was..."</em></p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 7: FUTURE FORMS DISCOVERY ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 7</div>
+      <h2>Future Forms Discovery</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Travel5.png" alt="Holiday photo 4">
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Read the sentences below. Work in pairs and discuss what each speaker is trying to express.</p>
+      <div style="background: var(--cream); padding: 14px 18px; border-radius: var(--border-radius); margin-bottom: 8px;">
+        <ol style="font-size: 1rem; line-height: 1.8;">
+          <li><em>"I <strong>will</strong> call you when I land."</em></li>
+          <li><em>"We <strong>are going to</strong> visit the museum tomorrow."</em></li>
+          <li><em>"I <strong>am meeting</strong> my friend at the airport at 6pm."</em></li>
+          <li><em>"The train <strong>leaves</strong> at 8am tomorrow."</em></li>
+          <li><em>"This time next week, I <strong>will be lying</strong> on a beach."</em></li>
+          <li><em>"By the end of the year, I <strong>will have visited</strong> ten countries."</em></li>
+        </ol>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Discuss:</strong> What is the difference between each sentence? Can you identify which tense is used?</p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 8: FUTURE FORMS GAP-FILL ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 8</div>
+      <h2>Future Forms: Gap-Fill</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Complete each sentence with the correct future form.</p>
+      <div id="futureGapFill"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkFuture">Check Answers</button>
+        <button class="btn btn-reset" id="resetFuture">Reset</button>
+      </div>
+      <div class="feedback-text" id="futureFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 9: FUTURE FORMS SUMMARY ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 9</div>
+      <h2>Future Forms Summary</h2>
+      <table>
+        <thead>
+          <tr><th>Form</th><th>Use</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>will + infinitive</strong></td><td>Spontaneous decisions, predictions, promises</td><td><em>I'll call you when I land.</em></td></tr>
+          <tr><td><strong>going to + infinitive</strong></td><td>Plans and intentions, predictions with evidence</td><td><em>We're going to visit the museum.</em></td></tr>
+          <tr><td><strong>Present Continuous</strong></td><td>Fixed arrangements</td><td><em>I'm meeting my friend at 6pm.</em></td></tr>
+          <tr><td><strong>Present Simple</strong></td><td>Timetables and schedules</td><td><em>The train leaves at 8am.</em></td></tr>
+          <tr><td><strong>Future Continuous</strong></td><td>Actions in progress at a future time</td><td><em>I'll be lying on a beach.</em></td></tr>
+          <tr><td><strong>Future Perfect</strong></td><td>Actions completed by a future time</td><td><em>I'll have visited ten countries.</em></td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Remember:</strong> The choice of future form depends on the speaker's intention and the situation.</p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 10: CONTRAST LINKERS DISCOVERY ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 10</div>
+      <h2>Contrast Linkers Discovery</h2>
+      <div class="img-pair">
+        <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/FamilyPicninc.png" alt="Family picnic">
+        <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/PicnicStorm.png" alt="Picnic storm">
+      </div>
+      <div style="background: var(--light-grey); padding: 12px 16px; border-radius: 8px; margin: 8px 0;">
+        <p style="font-size: 1.05rem;"><strong>Task:</strong> Compare the two photos. What is the same? What is different?</p>
+        <p style="font-size: 1rem; margin-top: 6px;">Now read these sentences. Which word connects the two ideas?</p>
+        <ul style="font-size: 1rem; line-height: 1.8;">
+          <li><em>"Although the weather was terrible, they enjoyed the picnic."</em></li>
+          <li><em>"They enjoyed the picnic despite the terrible weather."</em></li>
+          <li><em>"The first picnic looks peaceful, <strong>whereas</strong> the second looks chaotic."</em></li>
+          <li><em>"The weather was bad. <strong>However</strong>, they still had a good time."</em></li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Discuss:</strong> What do these words have in common? How are they different?</p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 11: CONTRAST LINKERS PRACTICE ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 11</div>
+      <h2>Contrast Linkers Practice</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Complete each sentence with the correct contrast linker.</p>
+      <div id="linkerActivity"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkLinkers">Check Answers</button>
+        <button class="btn btn-reset" id="resetLinkers">Reset</button>
+      </div>
+      <div class="feedback-text" id="linkerFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 12: CONTRAST LINKERS SUMMARY ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 12</div>
+      <h2>Contrast Linkers Summary</h2>
+      <table>
+        <thead>
+          <tr><th>Linker</th><th>Position</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Although</strong></td><td>Start of clause</td><td><em>Although it rained, we had fun.</em></td></tr>
+          <tr><td><strong>Even though</strong></td><td>Start of clause</td><td><em>Even though it was expensive, we booked it.</em></td></tr>
+          <tr><td><strong>Despite / In spite of</strong></td><td>+ noun / -ing</td><td><em>Despite the rain, we had fun.</em></td></tr>
+          <tr><td><strong>However</strong></td><td>Start of sentence</td><td><em>It was expensive. However, we booked it.</em></td></tr>
+          <tr><td><strong>Whereas / While</strong></td><td>Compare two things</td><td><em>I like beaches, whereas he prefers mountains.</em></td></tr>
+          <tr><td><strong>Nevertheless</strong></td><td>Start of sentence</td><td><em>It was risky. Nevertheless, we went.</em></td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <p style="font-size: 1rem;"><strong>Remember:</strong> <em>Despite</em> and <em>in spite of</em> are followed by a noun or -ing form, not a full clause.</p>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 13: MAKE VS DO ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 13</div>
+      <h2>Make vs Do</h2>
+      <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Lifestyle3.png" alt="Make and Do concept">
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Drag each collocation to the correct category.</p>
+      <div id="makeDoActivity"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkMakeDo">Check Answers</button>
+        <button class="btn btn-reset" id="resetMakeDo">Reset</button>
+      </div>
+      <div class="feedback-text" id="makeDoFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 14: TRAVEL PHRASAL VERBS ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 14</div>
+      <h2>Travel Phrasal Verbs</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 8px;">Complete each sentence with the correct phrasal verb.</p>
+      <div id="phrasalActivity"></div>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkPhrasal">Check Answers</button>
+        <button class="btn btn-reset" id="resetPhrasal">Reset</button>
+      </div>
+      <div class="feedback-text" id="phrasalFeedback"></div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 15: SPEAKING CHALLENGE ===== -->
+    <section class="slide">
+      <div class="slide-number">Slide 15</div>
+      <h2>Speaking Challenge</h2>
+      <div style="background: var(--light-grey); padding: 14px 18px; border-radius: var(--border-radius); margin-bottom: 12px;">
+        <p style="font-size: 1.1rem;"><strong>Task:</strong> Tell your partner about a memorable travel experience.</p>
+        <p style="font-size: 1.05rem; margin-top: 6px;">Include at least:</p>
+        <ul style="font-size: 1rem; line-height: 1.8;">
+          <li>1 future form (about your next trip)</li>
+          <li>3 travel adjectives</li>
+          <li>2 travel phrasal verbs</li>
+          <li>1 make/do collocation</li>
+          <li>1 contrast linker</li>
+        </ul>
+      </div>
+      <div style="background: var(--cream); padding: 12px 16px; border-radius: 8px; border-left: 4px solid var(--school-bus-yellow);">
+        <p style="font-size: 1rem;"><strong>Useful language:</strong></p>
+        <ul style="font-size: 1rem; line-height: 1.6;">
+          <li><em>"Although it was exhausting, it was unforgettable."</em></li>
+          <li><em>"We set off early in the morning."</em></li>
+          <li><em>"I'm planning to go back next year."</em></li>
+        </ul>
+      </div>
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next">Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 16: TEACHER NOTES ===== -->
+    <section class="slide teacher-notes">
+      <div class="slide-number">Slide 16</div>
+      <h3>On the Move 1 - Teacher Notes</h3>
+      <h4>Aims</h4>
+      <ul>
+        <li>Discuss travel experiences and future plans</li>
+        <li>Discover and practise future tenses</li>
+        <li>Use contrast linkers (although, however, despite, etc.)</li>
+        <li>Expand travel vocabulary (make/do, phrasal verbs, adjectives)</li>
+        <li>Develop speaking skills for Cambridge B2 First</li>
+      </ul>
+      <h4>Timing</h4>
+      <p>90 minutes</p>
+      <h4>Procedure</h4>
+      <ol>
+        <li><strong>Introduction and Speaking Part 1 (10 min):</strong> Students answer the interview questions. Elicit full answers.</li>
+        <li><strong>Holiday Types (5 min):</strong> Discuss different types of holidays.</li>
+        <li><strong>Photo Comparison 1 (5 min):</strong> Describe the photo in pairs.</li>
+        <li><strong>Travel Adjectives (8 min):</strong> Match adjectives to meanings. Discuss which describe the photo.</li>
+        <li><strong>Speaking - Adjectives (5 min):</strong> Students describe holidays using the adjectives.</li>
+        <li><strong>Future Forms Discovery (8 min):</strong> Students read sentences and discuss the different forms.</li>
+        <li><strong>Future Forms Gap-Fill (8 min):</strong> Complete the sentences with the correct form.</li>
+        <li><strong>Future Forms Summary (4 min):</strong> Present the rules.</li>
+        <li><strong>Contrast Linkers Discovery (8 min):</strong> Compare photos and discover linkers.</li>
+        <li><strong>Contrast Linkers Practice (5 min):</strong> Complete the gap-fill activity.</li>
+        <li><strong>Contrast Linkers Summary (3 min):</strong> Present the rules.</li>
+        <li><strong>Make vs Do (8 min):</strong> Sorting activity.</li>
+        <li><strong>Phrasal Verbs (8 min):</strong> Gap-fill with travel phrasal verbs.</li>
+        <li><strong>Speaking Challenge (10 min):</strong> Students tell a travel story.</li>
+      </ol>
+      <h4>Answers</h4>
+      <p><strong>Adjectives Matching:</strong> 1-breathtaking, 2-remote, 3-crowded, 4-picturesque, 5-exhausting, 6-unforgettable, 7-luxurious, 8-disappointing, 9-lively, 10-peaceful</p>
+      <p><strong>Future Forms Gap-Fill:</strong> 1-will call, 2-are going to visit, 3-am meeting, 4-leaves, 5-will be lying, 6-will have visited</p>
+      <p><strong>Contrast Linkers:</strong> 1-Although, 2-despite, 3-However, 4-while, 5-in spite of, 6-whereas</p>
+      <p><strong>Make vs Do:</strong> Make: a decision, a reservation, a mistake, a plan, an effort. Do: the shopping, the cleaning, a course, exercise, research.</p>
+      <p><strong>Phrasal Verbs:</strong> 1-check in, 2-take off, 3-set off, 4-get away, 5-head back, 6-stop over, 7-see off, 8-pick up</p>
+      <h4>Checking Questions</h4>
+      <ul>
+        <li>What future form do we use for fixed arrangements?</li>
+        <li>What future form do we use for schedules?</li>
+        <li>What contrast linker is followed by a noun or -ing form?</li>
+      </ul>
+      <h4>Likely Errors</h4>
+      <ul>
+        <li>Confusing will and going to</li>
+        <li>Using despite + full clause (despite it rained → despite the rain)</li>
+        <li>Confusing make and do collocations</li>
+      </ul>
+      <h4>Extension Ideas</h4>
+      <ul>
+        <li>Students write a travel blog post using the target language</li>
+        <li>Research a dream holiday destination and present to the class</li>
+        <li>Create a travel itinerary using future forms</li>
+      </ul>
+
+      <!-- ===== CC LICENSE ===== -->
+      <div class="cc-license">
+        <a href="https://example.com">ESL Classroom resources</a> © 1999 by <a href="https://example.com">InglesLibrePe@gmail.com</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International</a>
+        <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="Creative Commons">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="Attribution">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="ShareAlike">
+      </div>
+
+      <div class="slide-nav">
+        <button class="btn-nav slide-prev" data-action="prev">Previous</button>
+        <button class="btn-nav slide-next" data-action="next" disabled>Next</button>
+      </div>
+    </section>
+
+  </div><!-- end #slides -->
+</div><!-- end .presentation-wrapper -->
+
+<script>
+  (function() {
+    // ===== SLIDE NAVIGATION =====
+    function initNavigation() {
+      var slides = document.querySelectorAll('.slide');
+      var total = slides.length;
+      var current = 0;
+      slides.forEach(function(s, i) { if (s.classList.contains('active')) current = i; });
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+        slides.forEach(function(s) { s.classList.remove('active'); });
+        slides[index].classList.add('active');
+        current = index;
+
+        var prevBtns = document.querySelectorAll('.slide-prev');
+        var nextBtns = document.querySelectorAll('.slide-next');
+        prevBtns.forEach(function(b) { b.disabled = (current === 0); });
+        nextBtns.forEach(function(b) { b.disabled = (current === total - 1); });
+      }
+
+      document.querySelectorAll('.slide-prev').forEach(function(b) {
+        b.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (current > 0) goTo(current - 1);
+        });
+      });
+
+      document.querySelectorAll('.slide-next').forEach(function(b) {
+        b.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (current < total - 1) goTo(current + 1);
+        });
+      });
+
+      var prevBtns = document.querySelectorAll('.slide-prev');
+      var nextBtns = document.querySelectorAll('.slide-next');
+      prevBtns.forEach(function(b) { b.disabled = (current === 0); });
+      nextBtns.forEach(function(b) { b.disabled = (current === total - 1); });
+    }
+
+    // ===== GENERIC ACTIVITY ENGINE =====
+    function createDropdownActivity(containerId, data, correctAnswers, checkBtnId, resetBtnId, feedbackId) {
+      var container = document.getElementById(containerId);
+      var selects = [];
+
+      container.innerHTML = '';
+
+      data.forEach(function(item, index) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'activity-item';
+
+        var span = document.createElement('span');
+        span.innerHTML = item.prompt;
+        wrapper.appendChild(span);
+
+        var select = document.createElement('select');
+        select.id = containerId + '_' + index;
+
+        var option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'Select...';
+        select.appendChild(option);
+
+        var shuffled = item.options.slice();
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var temp = shuffled[j];
+          shuffled[j] = shuffled[k];
+          shuffled[k] = temp;
+        }
+
+        shuffled.forEach(function(opt) {
+          var optEl = document.createElement('option');
+          optEl.value = opt;
+          optEl.textContent = opt;
+          select.appendChild(optEl);
+        });
+
+        selects.push(select);
+        wrapper.appendChild(select);
+        container.appendChild(wrapper);
+      });
+
+      var checkBtn = document.getElementById(checkBtnId);
+      var resetBtn = document.getElementById(resetBtnId);
+      var feedback = document.getElementById(feedbackId);
+
+      checkBtn.addEventListener('click', function() {
+        var correct = 0;
+        selects.forEach(function(sel, idx) {
+          if (sel.value === correctAnswers[idx]) {
+            correct++;
+            sel.className = 'correct';
+          } else {
+            sel.className = 'incorrect';
+          }
+        });
+        feedback.innerHTML = '<p>You got <strong>' + correct + '</strong> out of ' + correctAnswers.length + ' correct.</p>';
+        feedback.style.display = 'block';
+        if (correct === correctAnswers.length) {
+          feedback.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      resetBtn.addEventListener('click', function() {
+        selects.forEach(function(sel) {
+          sel.value = '';
+          sel.className = '';
+        });
+        feedback.innerHTML = '';
+        feedback.style.display = 'none';
+      });
+    }
+
+    // ===== SLIDE 5: ADJECTIVES =====
+    function initAdjectives() {
+      var data = [
+        { prompt: '<strong>1.</strong> breathtaking', options: ['amazingly beautiful', 'very crowded', 'extremely tiring'] },
+        { prompt: '<strong>2.</strong> remote', options: ['far away from towns', 'full of people', 'very expensive'] },
+        { prompt: '<strong>3.</strong> crowded', options: ['full of people', 'very quiet', 'extremely beautiful'] },
+        { prompt: '<strong>4.</strong> picturesque', options: ['attractive and pretty', 'very noisy', 'extremely boring'] },
+        { prompt: '<strong>5.</strong> exhausting', options: ['very tiring', 'very exciting', 'very relaxing'] },
+        { prompt: '<strong>6.</strong> unforgettable', options: ['not easily forgotten', 'very common', 'extremely boring'] },
+        { prompt: '<strong>7.</strong> luxurious', options: ['very comfortable and expensive', 'very simple', 'very crowded'] },
+        { prompt: '<strong>8.</strong> disappointing', options: ['not as good as expected', 'very exciting', 'extremely beautiful'] },
+        { prompt: '<strong>9.</strong> lively', options: ['full of energy and activity', 'very quiet', 'very boring'] },
+        { prompt: '<strong>10.</strong> peaceful', options: ['quiet and calm', 'very noisy', 'very crowded'] }
+      ];
+      var correctAnswers = ['amazingly beautiful', 'far away from towns', 'full of people', 'attractive and pretty', 'very tiring', 'not easily forgotten', 'very comfortable and expensive', 'not as good as expected', 'full of energy and activity', 'quiet and calm'];
+      createDropdownActivity('adjectiveActivity', data, correctAnswers, 'checkAdjectives', 'resetAdjectives', 'adjectiveFeedback');
+    }
+
+    // ===== SLIDE 8: FUTURE GAP-FILL =====
+    function initFuture() {
+      var data = [
+        { prompt: '<strong>1.</strong> "I ________ (call) you when I land."', options: ['will call', 'am going to call', 'am calling'] },
+        { prompt: '<strong>2.</strong> "We ________ (visit) the museum tomorrow."', options: ['will visit', 'are going to visit', 'are visiting'] },
+        { prompt: '<strong>3.</strong> "I ________ (meet) my friend at the airport at 6pm."', options: ['will meet', 'am going to meet', 'am meeting'] },
+        { prompt: '<strong>4.</strong> "The train ________ (leave) at 8am tomorrow."', options: ['will leave', 'is going to leave', 'leaves'] },
+        { prompt: '<strong>5.</strong> "This time next week, I ________ (lie) on a beach."', options: ['will lie', 'will be lying', 'am lying'] },
+        { prompt: '<strong>6.</strong> "By the end of the year, I ________ (visit) ten countries."', options: ['will visit', 'will have visited', 'am going to visit'] }
+      ];
+      var correctAnswers = ['will call', 'are going to visit', 'am meeting', 'leaves', 'will be lying', 'will have visited'];
+      createDropdownActivity('futureGapFill', data, correctAnswers, 'checkFuture', 'resetFuture', 'futureFeedback');
+    }
+
+    // ===== SLIDE 11: LINKERS =====
+    function initLinkers() {
+      var data = [
+        { prompt: '<strong>1.</strong> "________ it was raining, we went for a walk."', options: ['Although', 'Despite', 'However'] },
+        { prompt: '<strong>2.</strong> "They went on holiday ________ the high cost."', options: ['although', 'despite', 'however'] },
+        { prompt: '<strong>3.</strong> "It was expensive. ________, we booked it."', options: ['Although', 'Despite', 'However'] },
+        { prompt: '<strong>4.</strong> "I like beach holidays, ________ my sister prefers mountains."', options: ['although', 'whereas', 'despite'] },
+        { prompt: '<strong>5.</strong> "________ the bad weather, we had a great time."', options: ['Although', 'Despite', 'However'] },
+        { prompt: '<strong>6.</strong> "She loves travelling, ________ he hates it."', options: ['although', 'whereas', 'despite'] }
+      ];
+      var correctAnswers = ['Although', 'despite', 'However', 'whereas', 'Despite', 'whereas'];
+      createDropdownActivity('linkerActivity', data, correctAnswers, 'checkLinkers', 'resetLinkers', 'linkerFeedback');
+    }
+
+    // ===== SLIDE 13: MAKE VS DO - DRAG AND DROP =====
+    function initMakeDo() {
+      var container = document.getElementById('makeDoActivity');
+      var items = [
+        'a decision', 'the shopping', 'a reservation', 'a mistake',
+        'the cleaning', 'a plan', 'a course', 'exercise',
+        'an effort', 'research'
+      ];
+      var correctMap = {
+        'a decision': 'make',
+        'the shopping': 'do',
+        'a reservation': 'make',
+        'a mistake': 'make',
+        'the cleaning': 'do',
+        'a plan': 'make',
+        'a course': 'do',
+        'exercise': 'do',
+        'an effort': 'make',
+        'research': 'do'
+      };
+      var dropZones = ['make', 'do'];
+      var placements = {};
+
+      container.innerHTML = '';
+
+      // Create drag items
+      var dragContainer = document.createElement('div');
+      dragContainer.className = 'drag-items';
+      dragContainer.id = 'dragItems';
+
+      var shuffled = items.slice();
+      for (var i = shuffled.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = temp;
+      }
+
+      shuffled.forEach(function(item) {
+        var el = document.createElement('div');
+        el.className = 'drag-item';
+        el.textContent = item;
+        el.draggable = true;
+        el.dataset.item = item;
+        el.id = 'drag_' + item.replace(/\s/g, '_');
+        el.addEventListener('dragstart', function(e) {
+          e.dataTransfer.setData('text/plain', this.id);
+          this.classList.add('dragging');
+        });
+        el.addEventListener('dragend', function(e) {
+          this.classList.remove('dragging');
+        });
+        dragContainer.appendChild(el);
+      });
+
+      container.appendChild(dragContainer);
+
+      // Create drop zones
+      var dropContainer = document.createElement('div');
+      dropContainer.className = 'drop-zones';
+
+      dropZones.forEach(function(zone) {
+        var dz = document.createElement('div');
+        dz.className = 'drop-zone';
+        dz.dataset.zone = zone;
+        dz.id = 'drop_' + zone;
+
+        var label = document.createElement('div');
+        label.className = 'drop-zone-label';
+        label.textContent = zone.toUpperCase();
+        dz.appendChild(label);
+
+        dz.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          this.classList.add('dragover');
+        });
+
+        dz.addEventListener('dragleave', function(e) {
+          this.classList.remove('dragover');
+        });
+
+        dz.addEventListener('drop', function(e) {
+          e.preventDefault();
+          this.classList.remove('dragover');
+          var dragId = e.dataTransfer.getData('text/plain');
+          var dragEl = document.getElementById(dragId);
+          if (dragEl) {
+            var item = dragEl.dataset.item;
+            // Remove from previous parent
+            if (dragEl.parentNode) {
+              dragEl.parentNode.removeChild(dragEl);
+            }
+            // Add to drop zone
+            this.appendChild(dragEl);
+            dragEl.draggable = false;
+            dragEl.style.cursor = 'default';
+            placements[item] = zone;
+          }
+        });
+
+        dropContainer.appendChild(dz);
+      });
+
+      container.appendChild(dropContainer);
+
+      // Check and Reset
+      document.getElementById('checkMakeDo').addEventListener('click', function() {
+        var correct = 0;
+        var total = items.length;
+        var dropZonesEls = document.querySelectorAll('.drop-zone');
+        dropZonesEls.forEach(function(dz) {
+          var zone = dz.dataset.zone;
+          var itemsInZone = dz.querySelectorAll('.drag-item');
+          var correctCount = 0;
+          var totalInZone = itemsInZone.length;
+          itemsInZone.forEach(function(el) {
+            var item = el.dataset.item;
+            if (correctMap[item] === zone) {
+              correctCount++;
+              el.style.borderColor = '#065e93';
+              el.style.backgroundColor = '#e6f0f5';
+            } else {
+              el.style.borderColor = '#f70000';
+              el.style.backgroundColor = '#fdd0d0';
+            }
+          });
+          if (correctCount === totalInZone && totalInZone > 0) {
+            dz.classList.add('correct');
+            dz.classList.remove('incorrect');
+          } else if (totalInZone > 0) {
+            dz.classList.add('incorrect');
+            dz.classList.remove('correct');
+          }
+          correct += correctCount;
+        });
+
+        var feedback = document.getElementById('makeDoFeedback');
+        feedback.innerHTML = '<p>You placed <strong>' + correct + '</strong> out of ' + total + ' correctly.</p>';
+        feedback.style.display = 'block';
+        if (correct === total) {
+          feedback.innerHTML += '<p style="color:#065e93;font-weight:600;">Perfect!</p>';
+        }
+      });
+
+      document.getElementById('resetMakeDo').addEventListener('click', function() {
+        // Move all items back to drag container
+        var dragContainer = document.getElementById('dragItems');
+        var allItems = document.querySelectorAll('.drag-item');
+        allItems.forEach(function(el) {
+          el.draggable = true;
+          el.style.cursor = 'grab';
+          el.style.borderColor = '';
+          el.style.backgroundColor = '';
+          if (el.parentNode) {
+            el.parentNode.removeChild(el);
+          }
+          dragContainer.appendChild(el);
+        });
+
+        // Reset drop zones
+        var dropZonesEls = document.querySelectorAll('.drop-zone');
+        dropZonesEls.forEach(function(dz) {
+          dz.classList.remove('correct', 'incorrect');
+        });
+
+        placements = {};
+        var feedback = document.getElementById('makeDoFeedback');
+        feedback.innerHTML = '';
+        feedback.style.display = 'none';
+      });
+    }
+
+    // ===== SLIDE 14: PHRASAL VERBS =====
+    function initPhrasal() {
+      var data = [
+        { prompt: '<strong>1.</strong> "We need to ________ at the hotel before 2pm."', options: ['check in', 'take off', 'set off'] },
+        { prompt: '<strong>2.</strong> "The plane will ________ at 6pm."', options: ['check in', 'take off', 'get away'] },
+        { prompt: '<strong>3.</strong> "We ________ early in the morning to avoid traffic."', options: ['set off', 'head back', 'stop over'] },
+        { prompt: '<strong>4.</strong> "I need to ________ from work for a while."', options: ['get away', 'see off', 'pick up'] },
+        { prompt: '<strong>5.</strong> "We decided to ________ home after a long day."', options: ['head back', 'stop over', 'set off'] },
+        { prompt: '<strong>6.</strong> "We ________ in Dubai on our way to Australia."', options: ['stopped over', 'checked in', 'took off'] },
+        { prompt: '<strong>7.</strong> "My parents came to ________ me ________ at the airport."', options: ['see off', 'pick up', 'head back'] },
+        { prompt: '<strong>8.</strong> "Can you ________ me ________ from the station?"', options: ['pick up', 'see off', 'set off'] }
+      ];
+      var correctAnswers = ['check in', 'take off', 'set off', 'get away', 'head back', 'stopped over', 'see off', 'pick up'];
+      createDropdownActivity('phrasalActivity', data, correctAnswers, 'checkPhrasal', 'resetPhrasal', 'phrasalFeedback');
+    }
+
+    // ===== INIT =====
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        initNavigation();
+        initAdjectives();
+        initFuture();
+        initLinkers();
+        initMakeDo();
+        initPhrasal();
+      });
+    } else {
+      initNavigation();
+      initAdjectives();
+      initFuture();
+      initLinkers();
+      initMakeDo();
+      initPhrasal();
+    }
+  })();
+</script>
+</body>
+</html>
